@@ -1,6 +1,6 @@
 # Kost Area — Platform Manajemen dan Booking Kos
 
-Kost Area adalah aplikasi web manajemen dan booking kos yang dibangun dengan **Laravel**, **Blade**, dan **Tailwind CSS**. Proyek ini merupakan tugas mata kuliah **Pemrograman Berorientasi Objek (PBO)**, dengan fokus pada perancangan dan implementasi **relasi antar tabel database** menggunakan Eloquent ORM. Studi kasusnya: satu pemilik mengelola dua kos, **Kost Area Putra** dan **Kost Area Putri**.
+Kost Area adalah aplikasi web manajemen dan booking kos yang dibangun dengan **Laravel**, **Blade**, dan **AdminLTE**. Proyek ini merupakan tugas mata kuliah **Pemrograman Berorientasi Objek (PBO)**, dengan fokus pada perancangan dan implementasi **relasi antar tabel database** menggunakan Eloquent ORM. Studi kasusnya: satu pemilik mengelola dua kos, **Kost Area Putra** dan **Kost Area Putri**.
 
 ## Fitur
 
@@ -184,7 +184,7 @@ erDiagram
 
 - PHP 8.3+ dan Laravel
 - Template Blade
-- Tailwind CSS (melalui Vite)
+- AdminLTE 3 (Bootstrap 4) dan Chart.js melalui CDN
 - MySQL atau SQLite
 
 ## Memulai

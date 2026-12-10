@@ -11,6 +11,7 @@ use App\Models\Room;
 use App\Models\User;
 use App\Services\BookingService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Data contoh: 1 admin, 1 pemilik, 2 kos (putra & putri), 10 kamar, 6 penghuni,
@@ -136,7 +137,9 @@ class KostAreaSeeder extends Seeder
         // 6. Nur: bukti bayar QRIS menunggu verifikasi
         $booking = $service->create($nur, $room($putri, '103'), 'monthly', today(), 2);
         $rent = $booking->payments()->where('type', 'rent')->orderBy('id')->first();
-        $service->submitProof($rent, 'qris', 'proofs/contoh-qris.jpg');
+        // Berkas contoh dibuat sungguhan agar tautan "Lihat bukti" bisa dibuka (perlu `php artisan storage:link`)
+        Storage::disk('public')->put('proofs/contoh-qris.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240"><rect width="360" height="240" fill="#f4f6f9"/><rect x="10" y="10" width="340" height="220" fill="none" stroke="#6c757d" stroke-dasharray="6"/><text x="180" y="105" font-family="Arial" font-size="22" text-anchor="middle" fill="#343a40">Contoh Bukti Bayar</text><text x="180" y="138" font-family="Arial" font-size="16" text-anchor="middle" fill="#6c757d">QRIS - Data contoh</text></svg>');
+        $service->submitProof($rent, 'qris', 'proofs/contoh-qris.svg');
 
         // Otomatisasi: tandai terlambat dan buat denda
         $service->markOverdue();
