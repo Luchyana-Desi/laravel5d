@@ -203,6 +203,7 @@ php artisan key:generate
 
 # Buat skema database dan isi data fasilitas serta dua kos contoh (putra & putri)
 php artisan migrate --seed
+php artisan storage:link
 
 # Jalankan server pengembangan
 php artisan serve
@@ -237,12 +238,12 @@ docs/
 - [x] Desain dan dokumentasi database
 - [x] Migration, model, factory, dan seeder
 - [ ] Autentikasi dan akses berbasis peran
-- [ ] Pengelolaan properti, kamar, fasilitas, dan foto
-- [ ] Booking kamar harian/bulanan dengan pengecekan jenis kelamin dan ketersediaan
-- [ ] Penagihan otomatis, pembayaran, dan verifikasi bukti bayar
-- [ ] Check-in, check-out, perpanjangan, dan pengembalian deposit
+- [x] Pengelolaan properti, kamar, fasilitas, dan foto
+- [x] Booking kamar harian/bulanan dengan pengecekan jenis kelamin dan ketersediaan
+- [x] Penagihan otomatis, pembayaran, dan verifikasi bukti bayar
+- [x] Check-in, check-out, perpanjangan, dan pengembalian deposit
 - [ ] Scheduler pembatalan booking dan penandaan pembayaran terlambat
-- [ ] Laporan kerusakan
+- [x] Laporan kerusakan
 
 ## Penulis
 
