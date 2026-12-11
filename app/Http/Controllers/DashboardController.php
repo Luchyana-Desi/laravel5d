@@ -54,7 +54,7 @@ class DashboardController extends Controller
             $month = Carbon::now()->subMonthsNoOverflow($ago);
 
             return [
-                'label' => $month->translatedFormat('M Y'),
+                'label' => $month->locale('id')->translatedFormat('M Y'),
                 'total' => (float) $payments()
                     ->where('status', 'paid')
                     ->whereIn('type', ['rent', 'late_fee'])

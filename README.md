@@ -185,6 +185,7 @@ erDiagram
 - PHP 8.3+ dan Laravel
 - Template Blade
 - AdminLTE 3 (Bootstrap 4) dan Chart.js melalui CDN
+- spipu/html2pdf untuk laporan PDF
 - MySQL atau SQLite
 
 ## Memulai
@@ -196,6 +197,7 @@ cd laravel5d
 
 # Install dependensi
 composer install
+composer require spipu/html2pdf
 
 # Atur environment
 cp .env.example .env
@@ -237,12 +239,12 @@ docs/
 
 - [x] Desain dan dokumentasi database
 - [x] Migration, model, factory, dan seeder
-- [ ] Autentikasi dan akses berbasis peran
+- [x] Autentikasi dan akses berbasis peran
 - [x] Pengelolaan properti, kamar, fasilitas, dan foto
 - [x] Booking kamar harian/bulanan dengan pengecekan jenis kelamin dan ketersediaan
 - [x] Penagihan otomatis, pembayaran, dan verifikasi bukti bayar
 - [x] Check-in, check-out, perpanjangan, dan pengembalian deposit
-- [ ] Scheduler pembatalan booking dan penandaan pembayaran terlambat
+- [x] Scheduler pembatalan booking dan penandaan pembayaran terlambat
 - [x] Laporan kerusakan
 
 ## Penulis
