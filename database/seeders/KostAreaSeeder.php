@@ -163,6 +163,9 @@ class KostAreaSeeder extends Seeder
             'priority' => 'medium',
             'status' => 'in_progress',
         ]);
+
+        // Foto contoh untuk kos dan kamar
+        $this->call(ImageSeeder::class);
     }
 
     /** Lunasi seluruh tagihan sebuah booking (dipakai untuk sewa harian). */

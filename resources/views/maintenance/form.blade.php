@@ -26,7 +26,7 @@
                         <select name="tenant_id" id="tenant_id" class="form-control" required>
                             <option value="">-- Pilih penghuni --</option>
                             @foreach ($tenants as $tenant)
-                                <option value="{{ $tenant->id }}" @selected((string) old('tenant_id') === (string) $tenant->id)>{{ $tenant->name }}</option>
+                                <option value="{{ $tenant->id }}" data-rooms="{{ json_encode($activeRooms->get($tenant->id, [])) }}" @selected((string) old('tenant_id') === (string) $tenant->id)>{{ $tenant->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -44,7 +44,7 @@
                             </optgroup>
                         @endforeach
                     </select>
-                    <small class="form-text text-muted">Laporan hanya dapat dibuat untuk kamar yang sedang disewa penghuni.</small>
+                    <small class="form-text text-muted">Kamar terisi otomatis sesuai kamar yang sedang disewa penghuni.</small>
                 </div>
             @endif
 
@@ -87,3 +87,48 @@
     @include('partials.image-manager', ['model' => $item])
 @endif
 @endsection
+
+@if (! $item->exists)
+@push('scripts')
+<script>
+(function () {
+    var tenant = document.getElementById('tenant_id');
+    var room = document.getElementById('room_id');
+    if (!room) return;
+
+    // Hanya kamar yang disewa pelapor yang tampil; jika hanya satu, langsung dipilih.
+    function filterRooms() {
+        var allowed = null;
+        if (tenant && tenant.tagName === 'SELECT') {
+            var opt = tenant.options[tenant.selectedIndex];
+            allowed = opt && opt.value ? JSON.parse(opt.dataset.rooms || '[]') : [];
+        } else {
+            allowed = Array.prototype.map.call(room.querySelectorAll('option[value]'), function (o) { return o.value ? parseInt(o.value, 10) : null; }).filter(Boolean);
+        }
+
+        var visible = [];
+        Array.prototype.forEach.call(room.querySelectorAll('option[value]'), function (o) {
+            if (!o.value) return;
+            var ok = allowed.indexOf(parseInt(o.value, 10)) !== -1;
+            o.hidden = !ok;
+            o.disabled = !ok;
+            if (ok) visible.push(o);
+        });
+        Array.prototype.forEach.call(room.querySelectorAll('optgroup'), function (g) {
+            var any = Array.prototype.some.call(g.querySelectorAll('option'), function (o) { return !o.disabled; });
+            g.hidden = !any;
+            g.disabled = !any;
+        });
+
+        var current = room.options[room.selectedIndex];
+        if (!current || current.disabled || !current.value) {
+            room.value = visible.length === 1 ? visible[0].value : '';
+        }
+    }
+
+    if (tenant && tenant.tagName === 'SELECT') tenant.addEventListener('change', filterRooms);
+    filterRooms();
+})();
+</script>
+@endpush
+@endif

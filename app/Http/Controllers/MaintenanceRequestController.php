@@ -188,9 +188,21 @@ class MaintenanceRequestController extends Controller
             $rooms = Room::visibleTo($user)->with('property')->orderBy('property_id')->orderBy('room_number')->get();
         }
 
+        // Kamar yang sedang disewa (booking aktif) per penghuni, dipakai untuk mengisi kamar otomatis
+        $activeRooms = Booking::where('status', 'active')
+            ->whereIn('room_id', $rooms->pluck('id'))
+            ->get()
+            ->groupBy('tenant_id')
+            ->map(fn ($group) => $group->pluck('room_id')->unique()->values()->all());
+
+        if (! ($user && $user->isTenant())) {
+            $tenants = $tenants->filter(fn ($tenant) => $activeRooms->has($tenant->id))->values();
+        }
+
         return [
             'item' => $item,
             'tenants' => $tenants,
+            'activeRooms' => $activeRooms,
             'rooms' => $rooms->groupBy(fn ($room) => $room->property->name),
         ];
     }
